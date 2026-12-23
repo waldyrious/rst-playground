@@ -38,9 +38,11 @@
     },
   ],
 
-  // Batch updates of the same type into a single PR:
-  // https://docs.renovatebot.com/noise-reduction/#package-grouping
+  // Rules for specific dependencies, applied in order:
+  // https://docs.renovatebot.com/configuration-options/#packagerules
   "packageRules": [
+    // The first three rules batch the updates of each type into a single PR, on a schedule, to reduce noise:
+    // https://docs.renovatebot.com/noise-reduction/#package-grouping
     {
       matchManagers: ["github-actions"],
       groupName: "GitHub Actions",
@@ -56,9 +58,11 @@
       groupName: "Pyodide",
       schedule: "monthly",
     },
+
+    // The following rules handle automatic merging for specific dependencies:
+    // https://docs.renovatebot.com/configuration-options/#automerge
     {
-      // Merge non-major Pyodide and Playwright updates automatically (once the CI checks pass):
-      // https://docs.renovatebot.com/configuration-options/#automerge
+      // Merge non-major Pyodide and Playwright updates automatically.
       // Pyodide only changes the Python version or breaks package compatibility in major releases
       // (https://blog.pyodide.org/posts/314-release/#new-versioning-scheme),
       // and Playwright is only used by the browser test, which would fail if an update broke it.
@@ -67,12 +71,19 @@
       automerge: true,
     },
     {
-      // Merge GitHub Actions updates automatically too, including major ones,
+      // Merge GitHub Actions updates automatically, including major ones,
       // since actions are referenced by major version (e.g. `actions/checkout@v7`).
       // A broken update makes the checks fail anyway, as it changes the workflows that run them.
       // Node.js versions are only proposed once they reach LTS (long-term support):
       // https://docs.renovatebot.com/modules/versioning/node/
       matchManagers: ["github-actions"],
+      automerge: true,
+    },
+    {
+      // Merge Prettier updates automatically, including major ones (which can be backward-incompatible),
+      // since the formatting check in the PR runs with the new Prettier version from the PR itself,
+      // so a Prettier update that changes the expected formatting would fail the check and not be merged.
+      matchPackageNames: ["prettier"],
       automerge: true,
     },
   ],
