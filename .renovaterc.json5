@@ -15,6 +15,12 @@
   // https://www.bitsnbites.eu/a-tidy-linear-git-history/
   "rebaseWhen": "behind-base-branch",
 
+  // Merge the pull requests that Renovate merges automatically with a merge commit,
+  // like the other pull requests, to keep the history semi-linear.
+  // By default, Renovate squashes them whenever the repository allows squash merges:
+  // https://docs.renovatebot.com/configuration-options/#automergestrategy
+  "automergeStrategy": "merge-commit",
+
   // Support upgrading dependencies specified as git submodules:
   // https://docs.renovatebot.com/modules/manager/git-submodules/
   "git-submodules": {
@@ -49,6 +55,25 @@
       matchPackageNames: ["pyodide"],
       groupName: "Pyodide",
       schedule: "monthly",
+    },
+    {
+      // Merge non-major Pyodide and Playwright updates automatically (once the CI checks pass):
+      // https://docs.renovatebot.com/configuration-options/#automerge
+      // Pyodide only changes the Python version or breaks package compatibility in major releases
+      // (https://blog.pyodide.org/posts/314-release/#new-versioning-scheme),
+      // and Playwright is only used by the browser test, which would fail if an update broke it.
+      matchPackageNames: ["pyodide", "playwright"],
+      matchUpdateTypes: ["minor", "patch"],
+      automerge: true,
+    },
+    {
+      // Merge GitHub Actions updates automatically too, including major ones,
+      // since actions are referenced by major version (e.g. `actions/checkout@v7`).
+      // A broken update makes the checks fail anyway, as it changes the workflows that run them.
+      // Node.js versions are only proposed once they reach LTS (long-term support):
+      // https://docs.renovatebot.com/modules/versioning/node/
+      matchManagers: ["github-actions"],
+      automerge: true,
     },
   ],
 }
