@@ -10,9 +10,9 @@ echo "Running Prettier to validate formatting..."
 STAGED_FILES_DIR=$(mktemp -d)
 git checkout-index --all --prefix="$STAGED_FILES_DIR/"
 
-# Run Prettier on the staged files.
-# We capture the exit code to use it later.
-(cd "$STAGED_FILES_DIR" && npx prettier --log-level silent --check . '!css/downstyler')
+# Run Prettier on the staged files, listing the ones that don't match the expected formatting.
+# We capture the list and the exit code to use them later.
+MISFORMATTED_FILES=$(cd "$STAGED_FILES_DIR" && npx prettier --list-different . '!css/downstyler')
 PRETTIER_EXIT_CODE=$?
 
 # Remove the temporary copy.
@@ -21,7 +21,13 @@ rm -rf "$STAGED_FILES_DIR"
 # Exit with the captured exit code from Prettier.
 # If Prettier found issues (non-zero exit code), it will prevent the commit.
 if [ $PRETTIER_EXIT_CODE -ne 0 ]; then
-  echo "⛔️ Prettier check failed. Run Prettier to fix the staged files before committing:"
+  echo "⛔️ Prettier check failed."
+  # The list is empty if Prettier couldn't parse a file (it shows the error above instead)
+  if [ -n "$MISFORMATTED_FILES" ]; then
+    echo "These staged files don't match the expected formatting:"
+    echo "$MISFORMATTED_FILES" | sed 's/^/    /'
+  fi
+  echo "Run Prettier to fix the staged files before committing:"
   echo "    npx prettier --write . '!css/downstyler'"
   exit $PRETTIER_EXIT_CODE
 fi
