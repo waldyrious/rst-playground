@@ -33,6 +33,7 @@ _[Docs & metadata]_<br/>
 _[Config & automation]_<br/>
 &ensp;🧹 `.prettierrc.toml` — Code formatting configuration for Prettier<br/>
 &ensp;⚙️ `.github/workflows/` — GitHub Actions workflows for automated checks<br/>
+&ensp;🧪 `tests/` — Browser test scripts (executed via GitHub Actions)<br/>
 &ensp;🧹 `.githooks/pre-commit.sh` — Git pre-commit hook for code formatting<br/>
 &ensp;🔗 `.gitmodules` — Git submodule configuration<br/>
 &ensp;🔄 `.renovaterc.json` — Automated updates for submodules and CDN URLs<br/>
@@ -165,6 +166,20 @@ To enable it, run the following command once after cloning the repository:
 
 ```shell
 git config core.hooksPath .githooks
+```
+
+#### Testing
+
+All pull requests are checked by a [browser test](tests/browser-test.mjs)
+that validates the core functionality of rst-playground in both Chromium and Firefox:
+it opens `index.xhtml`, types some rST, and checks that it is converted to HTML without errors.
+
+To run it locally, make sure you have [Node.js installed](https://nodejs.org/en/download),
+and run the following commands (matching the [workflow script](.github/workflows/browser-test.yml)):
+
+```shell
+npm install --no-save playwright && npx playwright install chromium firefox
+node tests/browser-test.mjs
 ```
 
 ## License
