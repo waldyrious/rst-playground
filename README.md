@@ -33,10 +33,14 @@ _[Docs & metadata]_<br/>
 _[Config & automation]_<br/>
 &ensp;🧹 `.prettierrc.toml` — Code formatting configuration for Prettier<br/>
 &ensp;⚙️ `.github/workflows/` — GitHub Actions workflows for automated checks<br/>
+&ensp;🔧 `.github/settings.yml` — Repository settings, applied by the [Repository Settings app]<br/>
+&ensp;👤 `.github/CODEOWNERS` — Required reviewers for changes to the repository settings<br/>
 &ensp;🧪 `tests/` — Browser test scripts (executed via GitHub Actions)<br/>
-&ensp;🧹 `.githooks/pre-commit.sh` — Git pre-commit hook for code formatting<br/>
+&ensp;🧹 `.githooks/pre-commit` — Git pre-commit hook for code formatting<br/>
 &ensp;🔗 `.gitmodules` — Git submodule configuration<br/>
-&ensp;🔄 `.renovaterc.json` — Automated updates for submodules and CDN URLs<br/>
+&ensp;🔄 `.renovaterc.json5` — Automated dependency updates (the safe ones are auto-merged)<br/>
+
+[Repository Settings app]: https://github.com/apps/settings
 
 ## Motivation
 
@@ -146,6 +150,10 @@ When you open a pull request, you can provide a live preview of your edited vers
 by setting up your GitHub fork to publish the branch where you are working using GitHub Pages.
 Then, your version of the tool will be available at `https://<your-username>.github.io/rst-playground/`.
 
+Before a pull request can be merged, the automated checks described below must pass,
+and its branch must be cleanly rebased onto the latest `main`,
+to keep the history of the project [semi-linear](https://www.bitsnbites.eu/a-tidy-linear-git-history/).
+
 #### Code formatting
 
 Code formatting is automatically checked on all pull requests using [Prettier](https://prettier.io/).
@@ -160,8 +168,8 @@ and run the same command defined in the [workflow](.github/workflows/format-chec
 npx prettier --check . '!css/downstyler'
 ```
 
-Alternatively, you can set up git to automatically run the [pre-commit hook](.githooks/pre-commit.sh)
-that formats files before each commit.
+Alternatively, you can set up git to automatically run the [pre-commit hook](.githooks/pre-commit)
+that checks the formatting of the staged files before each commit.
 To enable it, run the following command once after cloning the repository:
 
 ```shell
