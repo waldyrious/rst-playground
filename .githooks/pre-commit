@@ -2,18 +2,21 @@
 
 echo "Running Prettier to validate formatting..."
 
-# Temporarily stash unstaged changes to only check what's about to be committed.
-# The --keep-index option prevents the staged changes from being stashed;
-# these are the only changes that we want to validate with Prettier.
-git stash --keep-index --include-untracked --quiet
+# Copy the staged version of every file to a temporary directory,
+# so that only what's about to be committed is checked,
+# and not any unstaged changes in the working directory.
+# (Temporarily stashing the unstaged changes would also work,
+# but restoring them conflicts when a file has both staged and unstaged changes.)
+STAGED_FILES_DIR=$(mktemp -d)
+git checkout-index --all --prefix="$STAGED_FILES_DIR/"
 
-# Run Prettier on the staged changes.
+# Run Prettier on the staged files.
 # We capture the exit code to use it later.
-npx prettier --log-level silent --check . '!css/downstyler'
+(cd "$STAGED_FILES_DIR" && npx prettier --log-level silent --check . '!css/downstyler')
 PRETTIER_EXIT_CODE=$?
 
-# Restore the previously stashed changes.
-git stash pop --quiet
+# Remove the temporary copy.
+rm -rf "$STAGED_FILES_DIR"
 
 # Exit with the captured exit code from Prettier.
 # If Prettier found issues (non-zero exit code), it will prevent the commit.
