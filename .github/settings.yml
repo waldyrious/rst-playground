@@ -1,0 +1,22 @@
+# Repository settings, applied by the Repository Settings app (https://github.com/apps/settings)
+# whenever this file changes on the default branch.
+# Anyone who can merge changes to this file can change the repository's settings,
+# so .github/CODEOWNERS requires a review from the repository owner for it.
+# See https://github.com/repository-settings/app/blob/master/docs/plugins/branches.md
+
+branches:
+  - name: main
+    protection:
+      required_pull_request_reviews:
+        required_approving_review_count: 0
+        # Require a review from the code owners (see .github/CODEOWNERS) for changes to the files they own
+        require_code_owner_reviews: true
+      # No CI checks are mandatory for PRs to be merged
+      required_status_checks: null
+      # Let repository admins bypass these rules, e.g. to merge their own changes to the files in CODEOWNERS,
+      # since they can't approve their own pull requests
+      enforce_admins: false
+      # Don't restrict who can push to the `main` branch.
+      # This is only possible for repositories owned by an organization,
+      # but the Settings app requires specifying all keys, even if unused.
+      restrictions: null
