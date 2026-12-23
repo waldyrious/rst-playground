@@ -4,6 +4,11 @@ on:
   pull_request:
     branches: [main]
 
+env:
+  # The version of Prettier to use.
+  # renovate: datasource=npm depName=prettier
+  PRETTIER_VERSION: "3.6.2"
+
 jobs:
   format-check:
     name: Check code formatting
@@ -20,4 +25,4 @@ jobs:
           node-version: "26"
 
       - name: Check code formatting with Prettier
-        run: npx prettier@3.6.2 --check . '!css/downstyler'
+        run: npx prettier@$PRETTIER_VERSION --check . '!css/downstyler'

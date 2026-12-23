@@ -79,5 +79,12 @@
       matchManagers: ["github-actions"],
       automerge: true,
     },
+    {
+      // Merge Prettier updates automatically, including major ones (which can be backward-incompatible),
+      // since the formatting check in the PR runs with the new Prettier version from the PR itself,
+      // so a Prettier update that changes the expected formatting would fail the check and not be merged.
+      matchPackageNames: ["prettier"],
+      automerge: true,
+    },
   ],
 }
