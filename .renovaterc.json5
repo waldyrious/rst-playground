@@ -15,6 +15,12 @@
   // https://www.bitsnbites.eu/a-tidy-linear-git-history/
   "rebaseWhen": "behind-base-branch",
 
+  // Merge the pull requests that Renovate merges automatically with a merge commit,
+  // like the other pull requests, to keep the history semi-linear.
+  // By default, Renovate squashes them whenever the repository allows squash merges:
+  // https://docs.renovatebot.com/configuration-options/#automergestrategy
+  "automergeStrategy": "merge-commit",
+
   // Support upgrading dependencies specified as git submodules:
   // https://docs.renovatebot.com/modules/manager/git-submodules/
   "git-submodules": {
