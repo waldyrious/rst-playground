@@ -6,7 +6,7 @@ on:
 
 env:
   # renovate: datasource=npm depName=playwright
-  PLAYWRIGHT_VERSION: "1.62.1"
+  PLAYWRIGHT_VERSION: "1.66.1"
 
 jobs:
   browser-test:
