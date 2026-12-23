@@ -1,0 +1,4 @@
+# Changes to the repository settings, and to this file, require a review from the repository owner.
+# See https://github.com/repository-settings/app#security-implications
+/.github/settings.yml @waldyrious
+/.github/CODEOWNERS @waldyrious
