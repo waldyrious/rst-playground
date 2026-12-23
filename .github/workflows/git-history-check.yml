@@ -6,7 +6,7 @@ on:
 
 jobs:
   history-check:
-    name: Check git branch for merge commits
+    name: Ensure git branch has no merge commits
     runs-on: ubuntu-latest
 
     steps:

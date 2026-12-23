@@ -31,7 +31,7 @@ branches:
         contexts:
           - Check code formatting
           - Check rST rendering in browsers
-          - Check git branch for merge commits
+          - Ensure git branch has no merge commits
       # Let repository admins bypass these rules, e.g. to merge their own changes to the files in CODEOWNERS,
       # since they can't approve their own pull requests
       enforce_admins: false
