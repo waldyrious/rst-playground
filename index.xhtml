@@ -29,7 +29,12 @@
       <label for="rst-input">reStructuredText input</label>
       <label for="html-output">HTML output</label>
       <textarea name="rst_input" id="rst-input" autofocus="true" disabled="true"></textarea>
-      <iframe id="html-output"></iframe>
+      <!--
+        Use a sandbox attribute in the iframe without "allow-scripts",
+        so that scripts in the rendered output (e.g. from rST's "raw" directive) are blocked from running.
+        The "allow-same-origin" value keeps `script.js` able to access the iframe contents.
+      -->
+      <iframe id="html-output" sandbox="allow-same-origin"></iframe>
     </form>
 
     <script src="script.js"></script>
