@@ -16,7 +16,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "26" # An LTS (long-term support) release; see https://endoflife.date/nodejs for dates
+          # An LTS (long-term support) release; see https://endoflife.date/nodejs for dates
+          node-version: "26"
 
       - name: Check code formatting with Prettier
         run: npx prettier@3.6.2 --check . '!css/downstyler'
