@@ -20,25 +20,28 @@ to convert plain-text rST-formatted content into HTML-based rich-text.
 
 The following is an overview of how the repository is organized.
 
-_[Core application files]_<br/>
-&ensp;📄 `index.xhtml` — Main HTML page containing the playground interface<br/>
-&ensp;📜 `script.js` — JavaScript to convert rST→HTML using Pyodide<br/>
-&ensp;🎨 `css/` — Directory with local and upstream CSS stylesheets<br/>
+#### Core application files
 
-_[Docs & metadata]_<br/>
-&ensp;📖 `README.md` — Project documentation (this file)<br/>
-&ensp;🖼️ `screenshot.png` — Screenshot of the playground<br/>
-&ensp;⚖️ `LICENSE.md` — ISC license text<br/>
+- 📄 `index.xhtml` — Main HTML page containing the playground interface
+- 📜 `script.js` — JavaScript to convert rST→HTML using Pyodide
+- 🎨 `css/` — Directory with local and upstream CSS stylesheets
 
-_[Config & automation]_<br/>
-&ensp;🧹 `.prettierrc.toml` — Code formatting configuration for Prettier<br/>
-&ensp;⚙️ `.github/workflows/` — GitHub Actions workflows for automated checks<br/>
-&ensp;🔧 `.github/settings.yml` — Repository settings, applied by the [Repository Settings app]<br/>
-&ensp;👤 `.github/CODEOWNERS` — Required reviewers for changes to the repository settings<br/>
-&ensp;🧪 `tests/` — Browser test scripts (executed via GitHub Actions)<br/>
-&ensp;🧹 `.githooks/pre-commit` — Git pre-commit hook for code formatting<br/>
-&ensp;🔗 `.gitmodules` — Git submodule configuration<br/>
-&ensp;🔄 `.renovaterc.json5` — Automated dependency updates (the safe ones are auto-merged)<br/>
+#### Docs & metadata
+
+- 📖 `README.md` — Project documentation (this file)
+- 🖼️ `screenshot.png` — Screenshot of the playground
+- ⚖️ `LICENSE.md` — ISC license text
+
+#### Config & automation
+
+- 🧹 `.prettierrc.toml` — Code formatting configuration for Prettier
+- ⚙️ `.github/workflows/` — GitHub Actions workflows for automated checks
+- 🔧 `.github/settings.yml` — Repository settings, applied by the [Repository Settings app]
+- 👤 `.github/CODEOWNERS` — Required reviewers for changes to the repository settings
+- 🧪 `tests/` — Browser test scripts (executed via GitHub Actions)
+- 🧹 `.githooks/pre-commit` — Git pre-commit hook for code formatting
+- 🔗 `.gitmodules` — Git submodule configuration
+- 🔄 `.renovaterc.json5` — Automated dependency updates (the safe ones are auto-merged)
 
 [Repository Settings app]: https://github.com/apps/settings
 
