@@ -1,0 +1,34 @@
+name: Git Branch History Check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  history-check:
+    name: Check git branch for merge commits
+    runs-on: ubuntu-latest
+
+    steps:
+      # Check out the pull request branch itself (not the merge commit that GitHub prepares for it),
+      # with its full history, so that the commits between it and main can be listed
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      # Fail if the branch was updated by merging main into it (as GitHub's "Update branch" button does by default),
+      # since that breaks the semi-linear history that requiring up-to-date branches is meant to keep
+      # (see .github/settings.yml)
+      - name: Check that the branch has no merge commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          merges=$(git rev-list --merges "$BASE_SHA..$HEAD_SHA")
+          if [ -n "$merges" ]; then
+            echo "::error::This branch contains merge commits. Rebase it on main instead (e.g. with the \"Update with rebase\" option of the \"Update branch\" button)."
+            git log --no-walk --oneline $merges
+            exit 1
+          fi
