@@ -10,6 +10,10 @@ repository:
   allow_merge_commit: true
   allow_squash_merge: false
   allow_rebase_merge: false
+  # Use the pull request's title and description for the merge commit message,
+  # rather than "Merge pull request #N from <branch>", so that `git log --first-parent` is informative
+  merge_commit_title: PR_TITLE
+  merge_commit_message: PR_BODY
   # Let GitHub merge pull requests by itself once the required checks pass,
   # which Renovate uses for the updates it merges automatically (see .renovaterc.json5)
   allow_auto_merge: true
