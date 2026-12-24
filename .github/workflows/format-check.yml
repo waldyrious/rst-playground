@@ -25,4 +25,4 @@ jobs:
           node-version: "26"
 
       - name: Check code formatting with Prettier
-        run: npx prettier@$PRETTIER_VERSION --check . '!css/downstyler'
+        run: npx prettier@$PRETTIER_VERSION --check .

@@ -1,9 +1,9 @@
 {
   // JSON Schema for this file. For a human-readable equivalent, see:
   // https://docs.renovatebot.com/configuration-options
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
 
-  "extends": [
+  extends: [
     // Use Renovate's default configuration as a base:
     // https://docs.renovatebot.com/presets-config/#configrecommended
     "config:recommended",
@@ -21,34 +21,42 @@
   // https://docs.renovatebot.com/configuration-options/#rebasewhen
   // This is to allow semi-linear git history:
   // https://www.bitsnbites.eu/a-tidy-linear-git-history/
-  "rebaseWhen": "behind-base-branch",
+  rebaseWhen: "behind-base-branch",
 
   // Merge the pull requests that Renovate merges automatically with a merge commit,
   // like the other pull requests, to keep the history semi-linear.
   // By default, Renovate squashes them whenever the repository allows squash merges:
   // https://docs.renovatebot.com/configuration-options/#automergestrategy
-  "automergeStrategy": "merge-commit",
+  automergeStrategy: "merge-commit",
 
-  // Support upgrading dependencies specified as git submodules:
-  // https://docs.renovatebot.com/modules/manager/git-submodules/
-  "git-submodules": {
-    enabled: true,
-  },
-
-  // Support upgrading Pyodide's jsDelivr URL using a custom manager:
+  // Support upgrading the jsDelivr URLs of Pyodide and Downstyler using custom managers:
   // https://docs.renovatebot.com/modules/manager/regex/
-  "customManagers": [
+  customManagers: [
     {
       customType: "regex",
       managerFilePatterns: ["index.xhtml"],
       datasourceTemplate: "npm",
       matchStrings: ["cdn\\.jsdelivr\\.net/(?<packageName>pyodide)/v(?<currentValue>[0-9\\.]+)/"],
     },
+    {
+      // Downstyler has no tagged releases, so it's pinned to a commit of its default branch
+      // (using a short commit hash, which jsDelivr also accepts):
+      // https://docs.renovatebot.com/modules/datasource/git-refs/
+      customType: "regex",
+      managerFilePatterns: ["index.xhtml", "css/docutils-iframe.css"],
+      datasourceTemplate: "git-refs",
+      depNameTemplate: "downstyler",
+      packageNameTemplate: "https://github.com/waldyrious/downstyler",
+      currentValueTemplate: "master",
+      matchStrings: ["cdn\\.jsdelivr\\.net/gh/waldyrious/downstyler@(?<currentDigest>[0-9a-f]{7,40})/"],
+      // Write the new commit as a short hash too (Renovate would otherwise write the full one)
+      autoReplaceStringTemplate: "cdn.jsdelivr.net/gh/waldyrious/downstyler@{{{newDigestShort}}}/",
+    },
   ],
 
   // Rules for specific dependencies, applied in order:
   // https://docs.renovatebot.com/configuration-options/#packagerules
-  "packageRules": [
+  packageRules: [
     // Batch all updates that affect the workflow files into a single PR, to reduce noise:
     // https://docs.renovatebot.com/noise-reduction/#package-grouping
     {
