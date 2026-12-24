@@ -24,7 +24,7 @@ The following is an overview of how the repository is organized.
 
 - 📄 `index.xhtml` — Main HTML page containing the playground interface
 - 📜 `script.js` — JavaScript to convert rST→HTML using Pyodide
-- 🎨 `css/` — Directory with local and upstream CSS stylesheets
+- 🎨 `css/` — Directory with the CSS stylesheets (building upon [Downstyler] as a base)
 
 #### Docs & metadata
 
@@ -40,9 +40,9 @@ The following is an overview of how the repository is organized.
 - 👤 `.github/CODEOWNERS` — Required reviewers for changes to the repository settings
 - 🧪 `tests/` — Browser test scripts (executed via GitHub Actions)
 - 🧹 `.githooks/pre-commit` — Git pre-commit hook for code formatting
-- 🔗 `.gitmodules` — Git submodule configuration
 - 🔄 `.renovaterc.json5` — Automated dependency updates (the safe ones are auto-merged)
 
+[Downstyler]: https://github.com/waldyrious/downstyler
 [Repository Settings app]: https://github.com/apps/settings
 
 ## Motivation
@@ -142,7 +142,7 @@ Simple changes like typos or minor improvements can be done directly in the GitH
 but for more substantial changes, it's best to clone your fork of the repository and work locally:
 
 ```shell
-git clone --recurse-submodules https://github.com/<your-username>/rst-playground
+git clone https://github.com/<your-username>/rst-playground
 ```
 
 Then, simply open the `index.xhtml` file in your browser.
@@ -168,7 +168,7 @@ make sure you have [Node.js installed](https://nodejs.org/en/download),
 and run the same command defined in the [workflow](.github/workflows/format-check.yml):
 
 ```shell
-npx prettier --check . '!css/downstyler'
+npx prettier --check .
 ```
 
 Alternatively, you can set up git to automatically run the [pre-commit hook](.githooks/pre-commit)
