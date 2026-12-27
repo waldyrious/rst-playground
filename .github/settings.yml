@@ -18,6 +18,13 @@ repository:
   # which Renovate uses for the updates it merges automatically (see .renovaterc.json5)
   allow_auto_merge: true
 
+# The members of the project, with write access, as described in the governance principles:
+# https://github.com/waldyrious/.github/blob/main/GOVERNANCE.md#roles
+# The Settings app removes any collaborator who is not listed here,
+# so this list must include everyone who should keep access.
+# New members are proposed by .github/workflows/propose-members.yml.
+collaborators: []
+
 branches:
   - name: main
     protection:
