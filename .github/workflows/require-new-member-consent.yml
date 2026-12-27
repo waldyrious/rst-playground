@@ -1,0 +1,24 @@
+name: Require new member consent
+
+# Ensure that everyone added to the `collaborators:` list in .github/settings.yml
+# has approved the pull request, i.e. agreed to become a member,
+# before the PR can be merged.
+# The logic lives in a shared action:
+# <https://github.com/waldyrious/.github/tree/main/actions/require-new-member-consent>.
+# This is listed as a required check in .github/settings.yml,
+# so the job name there must match the one used below.
+on:
+  pull_request:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read # to read settings.yml at the base and head of the pull request
+  pull-requests: read # to read the reviews
+
+jobs:
+  require-new-member-consent:
+    name: Ensure PR approval by proposed members
+    runs-on: ubuntu-latest
+    steps:
+      - uses: waldyrious/.github/actions/require-new-member-consent@main
