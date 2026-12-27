@@ -4,30 +4,11 @@
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
 
   extends: [
-    // Use Renovate's default configuration as a base:
-    // https://docs.renovatebot.com/presets-config/#configrecommended
-    "config:recommended",
-
-    // Support updating `_VERSION` environment variables in GitHub Actions workflows:
-    // https://docs.renovatebot.com/presets-customManagers/#custommanagersgithubactionsversions
-    "customManagers:githubActionsVersions",
-
-    // Open update PRs only once a month (on the first day, before 4 AM UTC), to reduce noise:
-    // https://docs.renovatebot.com/presets-schedule/#schedulemonthly
-    "schedule:monthly",
+    // Shared configuration for my repositories (base presets, monthly schedule,
+    // merge strategy for semi-linear history, grouping and automerge of workflow updates):
+    // https://github.com/waldyrious/.github/blob/main/renovate-preset.json5
+    "github>waldyrious/.github:renovate-preset.json5",
   ],
-
-  // Always rebase PRs, rather than just if there are git conflicts:
-  // https://docs.renovatebot.com/configuration-options/#rebasewhen
-  // This is to allow semi-linear git history:
-  // https://www.bitsnbites.eu/a-tidy-linear-git-history/
-  rebaseWhen: "behind-base-branch",
-
-  // Merge the pull requests that Renovate merges automatically with a merge commit,
-  // like the other pull requests, to keep the history semi-linear.
-  // By default, Renovate squashes them whenever the repository allows squash merges:
-  // https://docs.renovatebot.com/configuration-options/#automergestrategy
-  automergeStrategy: "merge-commit",
 
   // Support upgrading the jsDelivr URLs of Pyodide and Downstyler using custom managers:
   // https://docs.renovatebot.com/modules/manager/regex/
@@ -54,31 +35,15 @@
     },
   ],
 
-  // Rules for specific dependencies, applied in order:
+  // Rules for specific dependencies, added to the ones from the shared configuration:
   // https://docs.renovatebot.com/configuration-options/#packagerules
   packageRules: [
-    // Batch all updates that affect the workflow files into a single PR, to reduce noise:
-    // https://docs.renovatebot.com/noise-reduction/#package-grouping
-    {
-      matchFileNames: [".github/workflows/**"],
-      groupName: "GitHub Actions workflows",
-    },
-
-    // The following rules handle automatic merging for specific dependencies:
-    // https://docs.renovatebot.com/configuration-options/#automerge
     {
       // Merge non-major Pyodide updates automatically.
       // Pyodide only changes the Python version or breaks package compatibility in major releases:
       // https://blog.pyodide.org/posts/314-release/#new-versioning-scheme
       matchPackageNames: ["pyodide"],
       matchUpdateTypes: ["minor", "patch"],
-      automerge: true,
-    },
-    {
-      // Merge all dependency updates in the workflow files automatically, including major ones,
-      // since the checks in the PR run with the updated versions from the PR itself,
-      // so an incompatible update would fail the checks and not be merged.
-      matchFileNames: [".github/workflows/**"],
       automerge: true,
     },
   ],
