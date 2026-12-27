@@ -1,0 +1,29 @@
+name: Propose new members
+
+# Once a week, open a pull request inviting each regular contributor to become a member,
+# as described in GOVERNANCE.md, by adding them to .github/settings.yml
+# (which .github/CODEOWNERS requires the owner to approve).
+# The logic lives in a shared action: https://github.com/waldyrious/.github/tree/main/actions/propose-members
+# Requires the "Allow GitHub Actions to create and approve pull requests" repository setting
+# (Settings → Actions → General → Workflow permissions).
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays at 06:00 UTC (the action looks back 7 days)
+  workflow_dispatch:
+
+permissions:
+  contents: write # to push the branch with the edited settings.yml
+  pull-requests: write # to open the pull request
+
+jobs:
+  propose-members:
+    name: Propose new members
+    runs-on: ubuntu-latest
+    steps:
+      # The full history is needed to find when each member was added to settings.yml
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: waldyrious/.github/actions/propose-members@main

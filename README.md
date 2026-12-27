@@ -35,7 +35,7 @@ The following is an overview of how the repository is organized.
 #### Config & automation
 
 - 🧹 `.prettierrc.toml` — Code formatting configuration for Prettier
-- ⚙️ `.github/workflows/` — GitHub Actions workflows for automated checks
+- ⚙️ `.github/workflows/` — GitHub Actions workflows for CI checks and [community automation]
 - 🔧 `.github/settings.yml` — Repository settings, applied by the [Repository Settings app]
 - 👤 `.github/CODEOWNERS` — Required reviewers for changes to the repository settings
 - 🧪 `tests/` — Browser test scripts (executed via GitHub Actions)
@@ -44,6 +44,7 @@ The following is an overview of how the repository is organized.
 
 [Downstyler]: https://github.com/waldyrious/downstyler
 [Repository Settings app]: https://github.com/apps/settings
+[community automation]: https://github.com/waldyrious/.github/blob/main/GOVERNANCE.md#automation
 
 ## Motivation
 
@@ -106,9 +107,13 @@ to enable this. Hence, this project was born.
 ## Contributing
 
 This is a collaborative project, and contributions are welcome!
+See the [contribution guidelines] and the [governance principles] for how the project works.
 Check the [open issues](https://github.com/waldyrious/rst-playground/issues) for planned improvements.
 You can share feedback by opening new issues or commenting on existing ones.
 If you want to contribute more directly, feel free to fork the repository and submit pull requests.
+
+[contribution guidelines]: https://github.com/waldyrious/.github/blob/main/CONTRIBUTING.md
+[governance principles]: https://github.com/waldyrious/.github/blob/main/GOVERNANCE.md
 
 ### Development principles
 
