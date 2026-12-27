@@ -43,8 +43,9 @@ branches:
           - Check code formatting
           - Check rST rendering in browsers
           - Ensure git branch has no merge commits
-      # Let repository admins bypass these rules, e.g. to merge their own changes to the files in CODEOWNERS,
-      # since they can't approve their own pull requests
+          - Ensure PR approval by proposed members
+      # Let repository admins merge regardless of these rules when needed,
+      # e.g. a membership pull request where the new member agreed through another channel
       enforce_admins: false
       # Don't restrict who can push to the `main` branch.
       # This is only possible for repositories owned by an organization,

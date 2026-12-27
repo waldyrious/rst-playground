@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   acknowledge:
-    name: Acknowledge contributions
+    name: Ensure contributions get a timely response
     runs-on: ubuntu-latest
     steps:
       - uses: waldyrious/.github/actions/acknowledge@main

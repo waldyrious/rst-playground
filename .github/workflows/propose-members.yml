@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   propose-members:
-    name: Propose new members
+    name: Open pull requests for contributors who qualify
     runs-on: ubuntu-latest
     steps:
       # The full history is needed to find when each member was added to settings.yml

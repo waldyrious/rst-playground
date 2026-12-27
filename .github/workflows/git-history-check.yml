@@ -1,4 +1,4 @@
-name: Git Branch History Check
+name: Git branch history check
 
 on:
   pull_request:
