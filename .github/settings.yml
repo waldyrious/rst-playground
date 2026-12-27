@@ -23,7 +23,8 @@ repository:
 # The Settings app removes any collaborator who is not listed here,
 # so this list must include everyone who should keep access.
 # New members are proposed by .github/workflows/propose-members.yml.
-collaborators: []
+collaborators:
+  - username: not-my-profile
 
 branches:
   - name: main
