@@ -26,7 +26,10 @@
     </header>
 
     <form>
-      <label for="rst-input">reStructuredText input</label>
+      <div class="input-header">
+        <label for="rst-input">reStructuredText input</label>
+        <button type="button" id="copy-link" disabled="true">Copy link</button>
+      </div>
       <label for="html-output">HTML output</label>
       <textarea name="rst_input" id="rst-input" autofocus="true" disabled="true"></textarea>
       <!--

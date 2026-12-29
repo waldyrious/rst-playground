@@ -29,6 +29,12 @@ iframe {
   height: 100%;
   overflow-y: auto;
 }
+.input-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5em;
+}
 label {
   background: LightSkyBlue;
   width: max-content;
@@ -37,4 +43,19 @@ label {
   font-weight: bold;
   border: 1px solid gray;
   border-bottom: none;
+  align-self: end;
+}
+#copy-link {
+  padding: 0 0.5em;
+  margin: 0 0 2px 0;
+  font-size: 0.85em;
+  line-height: 1.4;
+  border: 1px solid gray;
+  border-radius: 3px;
+  background: #f4f4f4;
+  color: inherit;
+  cursor: pointer;
+}
+#copy-link:hover:enabled {
+  background: #e6e6e6;
 }
