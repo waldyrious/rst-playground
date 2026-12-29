@@ -1,4 +1,5 @@
-// Browser test: loads rst-playground in real browsers, types some rST, and checks that it is converted to HTML.
+// Browser test: loads rst-playground in real browsers, types some rST,
+// checks that it is converted to HTML, and verifies Docutils security restrictions.
 // See the "Testing" section in the README for how to run it.
 
 import assert from "node:assert/strict";
@@ -20,6 +21,14 @@ Some *emphasis* and **strong** text.
 
    print("hello")
 `;
+
+const unsafeDirectivesText = `.. raw:: html
+
+   <p id="raw-injected">Injected HTML</p>
+
+.. include:: /etc/passwd
+
+Safe *content*.`;
 
 for (const [name, browserType] of [
   ["Chromium", chromium],
@@ -59,6 +68,9 @@ for (const [name, browserType] of [
     await page.waitForFunction(() => document.getElementById("html-output").contentDocument.querySelector("h1"), null, {
       timeout: 30_000,
     });
+    // Wait for the iframe's webfonts to finish loading into the browser cache so
+    // subsequent re-renders in this test don't abort an in-flight font download.
+    await page.evaluate(() => document.getElementById("html-output").contentDocument.fonts.ready);
 
     // Extract the converted HTML content from the output frame.
     const output = await page.evaluate(() => {
@@ -79,6 +91,31 @@ for (const [name, browserType] of [
     assert.equal(output.strong, "strong");
     assert.equal(output.listItems, 2);
     assert.ok(output.highlightedCodeParts > 0, "the code block should be syntax-highlighted");
+
+    // Verify Docutils security restrictions: `raw` and `include` directives must be disabled
+    // while safe rST in the same document still renders.
+    await page.fill("#rst-input", unsafeDirectivesText);
+    await page.waitForFunction(
+      () => document.getElementById("html-output").contentDocument.querySelector("em")?.textContent === "content",
+      null,
+      { timeout: 30_000 }
+    );
+    await page.evaluate(() => document.getElementById("html-output").contentDocument.fonts.ready);
+    const securityOutput = await page.evaluate(() => {
+      const doc = document.getElementById("html-output").contentDocument;
+      return {
+        rawInjected: Boolean(doc.getElementById("raw-injected")),
+        bodyText: doc.body.textContent,
+        emphasis: doc.querySelector("em")?.textContent,
+      };
+    });
+    assert.equal(securityOutput.rawInjected, false, "raw HTML must not be injected when raw_enabled is False");
+    assert.ok(securityOutput.bodyText.includes('"raw" directive disabled'), "expected disabled raw directive warning");
+    assert.ok(
+      securityOutput.bodyText.includes('"include" directive disabled'),
+      "expected disabled include directive warning"
+    );
+    assert.equal(securityOutput.emphasis, "content");
     assert.deepEqual(problems, []);
 
     console.log(`${name}: OK`);

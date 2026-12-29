@@ -59,11 +59,21 @@ async function rstToHtml() {
 
   // Python code to parse a rST string into HTML using docutils
   // See: https://docutils.sourceforge.io/docs/api/publisher.html#publish-string
+  // Disable `file_insertion_enabled` and `raw_enabled` as recommended by Docutils'
+  // security guide (https://docutils.sourceforge.io/docs/howto/security.html)
+  // when rendering untrusted input, complementing the output iframe sandbox.
   // Note: the `decode()` is needed to convert `publish_string()`'s output
   // from a bytestring to a plain string. See https://stackoverflow.com/a/606199/266309.
   let htmlString = await pyodide.runPythonAsync(`
     from docutils.core import publish_string
-    publish_string(input_text, writer_name="html5").decode("utf-8")
+    publish_string(
+      input_text,
+      writer_name="html5",
+      settings_overrides={
+        "file_insertion_enabled": False,
+        "raw_enabled": False,
+      },
+    ).decode("utf-8")
   `);
 
   // Modify the output HTML string to include the docutils-iframe.css file.
